@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movie Explorer</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    text-align: center;
+    padding: 20px;
+  }
+  h1 {
+    margin-bottom: 20px;
+  }
+  #movies-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+  .movie-card {
+    background: #fff;
+    width: 200px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+    text-align: left;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .movie-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  }
+  .movie-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+  }
+  .info {
+    padding: 10px;
+  }
+  .info h3 {
+    margin: 5px 0;
+    font-size: 18px;
+  }
+  .info p {
+    font-size: 14px;
+    color: #555;
+  }
+  @media (max-width: 350px) {
+    .movie-card {
+      width: 90%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>Movie Explorer</h1>
+<div id="movies-container"></div>
+
+<script>
+const moviesContainer = document.getElementById('movies-container');
+
+// Exemple de films (fictifs ou statiques)
+const movies = [
+  
+  {
+    title: "Interstellar",
+    image: "https://image.tmdb.org/t/p/w500/rAiYTfKGqDCRIIqo664sY9XZIvQ.jpg",
+    description: "Une équipe d'explorateurs voyage à travers un trou de ver pour sauver l'humanité."
+  },
+  {
+    title: "The Dark Knight",
+    image: "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+    description: "Batman affronte le Joker qui sème le chaos dans Gotham."
+  }
+];
+
+// Fonction pour créer une carte réutilisable
+function Card(title, image, description) {
+  const card = document.createElement('div');
+  card.className = 'movie-card';
+  card.innerHTML = `
+    <img src="${image}" alt="${title}">
+    <div class="info">
+      <h3>${title}</h3>
+      <p>${description}</p>
+    </div>
+  `;
+  return card;
+}
+
+// Générer toutes les cartes
+movies.forEach(movie => {
+  moviesContainer.appendChild(Card(movie.title, movie.image, movie.description));
+});
+</script>
+
+</body>
+</html>
